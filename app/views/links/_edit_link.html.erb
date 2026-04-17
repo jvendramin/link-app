@@ -1,0 +1,21 @@
+<button class="btn" onclick="edit_modal_<%= link.id %>.showModal()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+</button>
+<dialog id="edit_modal_<%= link.id %>" class="modal">
+  <div class="modal-box">
+    <form method="dialog">
+        <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+    </form>
+    <%= form_with model: link, id: "edit_link_#{link.id}", class: "flex flex-col gap-3 px-2" do |f| %>
+      <h3 class="text-lg font-bold">Edit Link</h3>
+      <%= f.url_field :url, class: "input w-full" %>
+      <%= f.text_field :title, class: "input w-full" %>
+      <%= f.text_area :description, class: "textarea w-full" %>
+    <% end %>
+
+    <div class="modal-action flex items-center justify-between">
+      <%= button_to "Delete", link, method: :delete, class: "btn btn-error" %>
+      <button type="submit" form="edit_link_<%= link.id %>" class="btn btn-primary">Save</button>
+    </div>
+  </div>
+</dialog>

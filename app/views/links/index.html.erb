@@ -1,0 +1,29 @@
+<%# herb-lint-disable %>
+<div class="flex justify-center">
+  <div class="flex flex-col">
+    <div class="mt-8 flex items-center justify-between">
+      <h1>Link App</h1>
+
+      <%= render "add_link_modal", link: @link %>
+    </div>
+
+    <div>
+      <% if @favorites.any? %>
+        <div class="flex w-full flex-col mt-4">
+          <div class="divider divider-start font-bold">Favorites</div>
+        </div>
+        <%= render partial: "favorite_link", collection: @favorites, as: :link %>
+      <% end %>
+    </div>
+
+    <% if @favorites.any? %>
+      <div class="flex w-full flex-col mt-4">
+        <div class="divider divider-start font-bold">All Links</div>
+      </div>
+    <% end %>
+
+    <div>
+      <%= render @links %>
+    </div>
+  </div>
+</div>

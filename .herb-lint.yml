@@ -1,0 +1,3 @@
+linters:
+  actionview-no-silent-helper:
+    enabled: false

@@ -1,0 +1,43 @@
+<!-- Open the modal using ID.showModal() method -->
+<button class="btn btn-primary" onclick="my_modal_1.showModal()">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="lucide lucide-plus-icon lucide-plus"
+  >
+    <path d="M5 12h14" />
+    <path d="M12 5v14" />
+  </svg>
+  Add Link
+</button>
+
+<dialog id="my_modal_1" class="modal">
+  <div class="modal-box">
+    <form method="dialog">
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
+        ✕
+      </button>
+    </form>
+
+    <%= form_with model: @link, class: "flex flex-col gap-3 px-2" do |f| %>
+
+    <h3 class="text-lg font-bold">Add Link</h3>
+      <%= f.url_field :url, placeholder: "https://...", class:"input validator w-full", required:true, pattern:"^(https?://)?([a-zA-Z0-9]([a-zA-Z0-9\-].*[a-zA-Z0-9])?\.)+[a-zA-Z].*$" %>
+      <%= f.text_field :title, placeholder:"Link title", class:"input w-full", required:true %>
+      <%= f.text_area :description, placeholder:"Link description", class:"textarea w-full" %>
+
+      <div class="modal-action flex items-center justify-end">
+        <form method="dialog">
+          <%= f.submit "Add", class:"btn btn-primary" %>
+        </form>
+      </div>
+    <% end %>
+  </div>
+</dialog>
